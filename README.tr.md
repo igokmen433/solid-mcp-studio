@@ -10,6 +10,9 @@
 
 > 📖 **Kapsamlı Türkçe Kullanıcı Kılavuzu:** [docs/SOLIDWORKS_MCP_KILAVUZU.md](docs/SOLIDWORKS_MCP_KILAVUZU.md)
 
+> [!NOTE]
+> **Hobi & Ticari Olmayan Çalışma:** Bu çalışma tamamen kişisel hobi ve araştırma amacıyla geliştirilmiştir; hiçbir ticari amacı veya resmi kurum bağlantısı yoktur. *SolidWorks*, Dassault Systèmes'in tescilli markasıdır.
+
 ---
 
 ## Temel Özellikler

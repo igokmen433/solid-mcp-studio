@@ -10,6 +10,9 @@
 
 > 📖 **Detailed Turkish User Guide:** [docs/SOLIDWORKS_MCP_KILAVUZU.md](docs/SOLIDWORKS_MCP_KILAVUZU.md)
 
+> [!NOTE]
+> **Hobby & Non-Commercial Project:** This project was created purely as a personal hobby and technical experiment, with no commercial purpose or affiliation. *SolidWorks* is a registered trademark of Dassault Systèmes.
+
 ---
 
 ## Key Capabilities

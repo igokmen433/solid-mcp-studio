@@ -99,6 +99,10 @@ powershell -ExecutionPolicy Bypass -File .\bridge\build_bridge.ps1
 
 ## Connecting to an MCP Client
 
+`solid-mcp-studio` uses standard **MCP (`stdio`)**, so it works with **Antigravity**, **Claude Code**, **OpenAI Codex CLI**, **Claude Desktop**, **Cursor**, and any other MCP-compatible client on Windows.
+
+### Antigravity / Claude Desktop / Cursor (`mcp.json`)
+
 Add the server to your MCP client configuration (see [mcp_config.example.json](mcp_config.example.json)):
 
 ```json
@@ -113,6 +117,22 @@ Add the server to your MCP client configuration (see [mcp_config.example.json](m
   }
 }
 ```
+
+### Claude Code
+
+```powershell
+claude mcp add solidworks-cad-mcp -- C:/path/to/solid-mcp-studio/.venv/Scripts/python.exe C:/path/to/solid-mcp-studio/server.py
+```
+
+### OpenAI Codex CLI (`~/.codex/config.toml`)
+
+```toml
+[mcp_servers.solidworks-cad-mcp]
+command = "C:/path/to/solid-mcp-studio/.venv/Scripts/python.exe"
+args = ["C:/path/to/solid-mcp-studio/server.py"]
+```
+
+> 💡 **Automatic Engineering Rules:** Pre-configured instruction files are included for all major agents — `GEMINI.md` (Antigravity / Gemini), `CLAUDE.md` (Claude Code), and `AGENTS.md` (OpenAI Codex / Cursor).
 
 ---
 
@@ -142,6 +162,7 @@ solid-mcp-studio/
 ├── mcp_server/                # Python MCP tool registrations & NDJSON bridge client
 ├── bridge/                    # C# SolidWorks COM interop bridge source & build script
 ├── rules/                     # Modeling, drawing & autonomous workflow rules
+├── AGENTS.md / CLAUDE.md / GEMINI.md  # Agent instruction files (Codex, Claude Code, Antigravity)
 ├── docs/                      # Detailed Turkish guide & visual showcase assets
 ├── jobs/                      # Drop-in workspace for autonomous CAD <-> Drawing jobs
 ├── tests/                     # Live verification scripts (Phases 1–3 & Sheet Metal)

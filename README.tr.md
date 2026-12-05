@@ -99,6 +99,10 @@ powershell -ExecutionPolicy Bypass -File .\bridge\build_bridge.ps1
 
 ## MCP İstemcisine Bağlama
 
+`solid-mcp-studio` standart **MCP (`stdio`)** protokolünü kullanır; bu nedenle Windows üzerinde **Antigravity**, **Claude Code**, **OpenAI Codex CLI**, **Claude Desktop**, **Cursor** ve MCP destekleyen diğer tüm istemcilerle doğrudan çalışır.
+
+### Antigravity / Claude Desktop / Cursor (`mcp.json`)
+
 Sunucuyu MCP istemcinizin ayarlarına ekleyin (örnek için bkz. [mcp_config.example.json](mcp_config.example.json)):
 
 ```json
@@ -113,6 +117,22 @@ Sunucuyu MCP istemcinizin ayarlarına ekleyin (örnek için bkz. [mcp_config.exa
   }
 }
 ```
+
+### Claude Code
+
+```powershell
+claude mcp add solidworks-cad-mcp -- C:/path/to/solid-mcp-studio/.venv/Scripts/python.exe C:/path/to/solid-mcp-studio/server.py
+```
+
+### OpenAI Codex CLI (`~/.codex/config.toml`)
+
+```toml
+[mcp_servers.solidworks-cad-mcp]
+command = "C:/path/to/solid-mcp-studio/.venv/Scripts/python.exe"
+args = ["C:/path/to/solid-mcp-studio/server.py"]
+```
+
+> 💡 **Otomatik Mühendislik Kuralları:** Tüm büyük ajanlar için hazır kural dosyaları dahildir — `GEMINI.md` (Antigravity / Gemini), `CLAUDE.md` (Claude Code) ve `AGENTS.md` (OpenAI Codex / Cursor).
 
 ---
 
@@ -142,6 +162,7 @@ solid-mcp-studio/
 ├── mcp_server/                # Python MCP araç kayıtları ve NDJSON köprü istemcisi
 ├── bridge/                    # C# SolidWorks COM interop köprüsü kaynak kodu ve derleme betiği
 ├── rules/                     # Modelleme, teknik resim ve otonom iş akışı kuralları
+├── AGENTS.md / CLAUDE.md / GEMINI.md  # Ajan kural dosyaları (Codex, Claude Code, Antigravity)
 ├── docs/                      # Detaylı Türkçe kılavuz ve vitrin görselleri
 ├── jobs/                      # Otonom 3B <-> Teknik Resim iş akışı çalışma klasörü
 ├── tests/                     # Canlı doğrulama testleri (Faz 1–3 ve Sac Metal)

@@ -1,10 +1,14 @@
 # solid-mcp-studio
 
+<p align="left">
+  <strong>🇬🇧 English</strong> &nbsp;|&nbsp; <a href="README.tr.md">🇹🇷 Türkçe</a>
+</p>
+
 **Bidirectional Live SolidWorks CAD Automation Server via Model Context Protocol (MCP).**
 
 `solid-mcp-studio` combines a **Python MCP Server** (`server.py`) with a persistent **C# SolidWorks Interop Bridge** (`sw_bridge.exe`) to give AI agents direct, real-time control over a live, visible SolidWorks session — from parametric 3D modeling and sheet metal fabrication to production-ready 2D technical drawings and 1:1 laser-ready DXF exports.
 
-> 📖 **Türkçe Kapsamlı Kullanıcı Kılavuzu:** [docs/SOLIDWORKS_MCP_KILAVUZU.md](docs/SOLIDWORKS_MCP_KILAVUZU.md)
+> 📖 **Detailed Turkish User Guide:** [docs/SOLIDWORKS_MCP_KILAVUZU.md](docs/SOLIDWORKS_MCP_KILAVUZU.md)
 
 ---
 

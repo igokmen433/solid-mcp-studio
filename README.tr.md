@@ -1,6 +1,8 @@
-# solid-mcp-studio
+<p align="center">
+  <img src="docs/assets/banner.png" alt="solid-mcp-studio" width="100%" />
+</p>
 
-<p align="left">
+<p align="center">
   <a href="README.md">🇬🇧 English</a> &nbsp;|&nbsp; <strong>🇹🇷 Türkçe</strong>
 </p>
 

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "solidworks-cad-mcp": {
+      "command": "C:/path/to/solid-mcp-studio/.venv/Scripts/python.exe",
+      "args": [
+        "C:/path/to/solid-mcp-studio/server.py"
+      ]
+    }
+  }
+}

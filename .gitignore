@@ -1,0 +1,42 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# C# bridge build artifacts & SolidWorks Interop DLLs (build locally via bridge/build_bridge.ps1)
+bridge/bin/
+bridge/obj/
+*.old
+
+# Generated outputs, local jobs, and proprietary/binary CAD files
+output/
+production_files/
+jobs/*
+!jobs/README.md
+*.SLDPRT
+*.SLDASM
+*.SLDDRW
+*.STEP
+*.STP
+*.IGES
+*.IGS
+*.STL
+*.DXF
+SOLIDWORKS_MCP_KILAVUZU.pdf
+
+# Logs, environment & OS/editor files
+*.log
+*.tmp
+.env
+.env.*
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

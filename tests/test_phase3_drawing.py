@@ -13,22 +13,32 @@ if str(ROOT) not in sys.path:
 from mcp_server.bridge_client import get_bridge_client  # noqa: E402
 from mcp_server.tools_drawing import render_pdf_to_png  # noqa: E402
 
-TEST_PARTS = [
-    (str(ROOT / "output" / "Phase2_Parametric_Block.SLDPRT"), "Block_01", "auto"),
-    (r"C:\Yeni klasör\mechanical-bench-vise-3d-cad-model-1.snapshot.1\Part1.SLDPRT", "Part1_ISO", "auto"),
-    (r"C:\Yeni klasör\mechanical-bench-vise-3d-cad-model-1.snapshot.1\Part2.SLDPRT", "Part2_ISO", "auto"),
-]
+DEFAULT_PART = ROOT / "output" / "Phase2_Parametric_Block.SLDPRT"
+
+
+def _resolve_parts(argv: list[str]) -> list[tuple[str, str, str]]:
+    if argv:
+        parts: list[tuple[str, str, str]] = []
+        for raw in argv:
+            p = Path(raw).resolve()
+            parts.append((str(p), f"{p.stem}_ISO", "auto"))
+        return parts
+    return [(str(DEFAULT_PART), "Block_01", "auto")]
 
 
 def main() -> int:
+    test_parts = _resolve_parts(sys.argv[1:])
     c = get_bridge_client()
     out_dir = ROOT / "output"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     try:
-        for part_path, base_name, sheet_sz in TEST_PARTS:
+        for part_path, base_name, sheet_sz in test_parts:
             if not Path(part_path).is_file():
-                print(f"SKIP (not found): {part_path}")
+                print(
+                    f"SKIP (not found): {part_path}\n"
+                    "Hint: run tests/test_phase2_modeling.py first or pass a .SLDPRT path as argument."
+                )
                 continue
 
             print(f"\n================ {base_name} ================")

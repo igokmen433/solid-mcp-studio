@@ -47,7 +47,7 @@ class SwBridgeClient:
             text=True,
             encoding="utf-8",
             bufsize=1,
-            cwd=str(self._bridge_exe.parent),
+            cwd=str(PROJECT_ROOT),
         )
         return self._proc
 

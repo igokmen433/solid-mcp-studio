@@ -174,14 +174,17 @@ def register_sheet_metal_tools(mcp: Any) -> None:
         """Export a 1:1 laser-ready Flat Pattern .DXF (Layer 0 pure cut geometry, NO bend lines, NO text/dimensions)."""
         try:
             out_dxf = output_dxf_path
-            if not out_dxf:
+            if out_dxf:
+                out_dxf = str(Path(out_dxf).resolve())
+            else:
                 stem = Path(part_path).stem if part_path else "FlatPattern"
                 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-                out_dxf = str(OUTPUT_DIR / f"{stem}.DXF")
+                out_dxf = str((OUTPUT_DIR / f"{stem}.DXF").resolve())
+            resolved_part = str(Path(part_path).resolve()) if part_path else ""
             return _ok(
                 get_bridge_client().call(
                     "export_flat_dxf",
-                    {"part_path": part_path, "output_dxf_path": out_dxf},
+                    {"part_path": resolved_part, "output_dxf_path": out_dxf},
                 )
             )
         except Exception as exc:  # noqa: BLE001

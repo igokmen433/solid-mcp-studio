@@ -1,3 +1,7 @@
+param(
+    [string]$SolidWorksDir = ""
+)
+
 $ErrorActionPreference = "Stop"
 
 $BridgeDir = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -9,14 +13,43 @@ if (-not (Test-Path $Csc)) {
     throw "64-bit .NET Framework csc.exe not found at $Csc"
 }
 
-$RedistCandidates = @(
-    "C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist",
-    "C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS"
-)
+$RedistCandidates = New-Object System.Collections.Generic.List[string]
+
+if (-not [string]::IsNullOrWhiteSpace($SolidWorksDir)) {
+    $RedistCandidates.Add((Join-Path $SolidWorksDir "api\redist"))
+    $RedistCandidates.Add($SolidWorksDir)
+}
+
+if (-not [string]::IsNullOrWhiteSpace($env:SOLIDWORKS_DIR)) {
+    $RedistCandidates.Add((Join-Path $env:SOLIDWORKS_DIR "api\redist"))
+    $RedistCandidates.Add($env:SOLIDWORKS_DIR)
+}
+
+# Auto-detect SolidWorks installation from COM LocalServer32 registry entry
+try {
+    $clsidKey = Get-ItemProperty -Path "Registry::HKEY_CLASSES_ROOT\SldWorks.Application\CLSID" -ErrorAction SilentlyContinue
+    if ($clsidKey -and $clsidKey.'(default)') {
+        $clsid = $clsidKey.'(default)'
+        $srvKey = Get-ItemProperty -Path "Registry::HKEY_CLASSES_ROOT\CLSID\$clsid\LocalServer32" -ErrorAction SilentlyContinue
+        if ($srvKey -and $srvKey.'(default)') {
+            $exePath = $srvKey.'(default)'.Trim('"') -replace '\s+/.*$', ''
+            if (Test-Path $exePath) {
+                $regSwDir = Split-Path -Parent $exePath
+                $RedistCandidates.Add((Join-Path $regSwDir "api\redist"))
+                $RedistCandidates.Add($regSwDir)
+            }
+        }
+    }
+} catch { }
+
+# Default standard install locations
+$RedistCandidates.Add("C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist")
+$RedistCandidates.Add("C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS")
 
 $SldWorksDll = $null
 $SwConstDll = $null
 foreach ($dir in $RedistCandidates) {
+    if ([string]::IsNullOrWhiteSpace($dir)) { continue }
     $sw = Join-Path $dir "SolidWorks.Interop.sldworks.dll"
     $sc = Join-Path $dir "SolidWorks.Interop.swconst.dll"
     if ((Test-Path $sw) -and (Test-Path $sc)) {
@@ -27,7 +60,7 @@ foreach ($dir in $RedistCandidates) {
 }
 
 if (-not $SldWorksDll) {
-    throw "Could not locate SolidWorks.Interop.sldworks.dll and SolidWorks.Interop.swconst.dll"
+    throw "Could not locate SolidWorks.Interop.sldworks.dll and SolidWorks.Interop.swconst.dll. Pass -SolidWorksDir 'D:\path\to\SOLIDWORKS' or set SOLIDWORKS_DIR env var."
 }
 
 # Stop any running sw_bridge.exe so csc.exe can overwrite it cleanly

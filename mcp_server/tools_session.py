@@ -31,7 +31,7 @@ def capture_viewport_png(
         suffix = f"_{named_view.strip('* ')}" if named_view else ""
         png_path = CHECKPOINTS_DIR / f"viewport_{ts}{suffix}.png"
 
-    bmp_path = png_path.with_suffix(".bmp")
+    bmp_path = png_path.with_name(f"{png_path.stem}_tmp.bmp") if png_path.suffix.lower() == ".bmp" else png_path.with_suffix(".bmp")
     client = get_bridge_client()
     raw = client.call(
         "capture_viewport",

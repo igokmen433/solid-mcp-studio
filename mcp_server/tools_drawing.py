@@ -296,7 +296,7 @@ def register_drawing_tools(mcp: Any) -> None:
     ) -> str:
         """Save the active drawing as .SLDDRW, export .PDF, and render a 200 DPI .PNG preview for Vision Self-Check."""
         try:
-            out_root = Path(output_dir) if output_dir else OUTPUT_DIR
+            out_root = (Path(output_dir) if output_dir else OUTPUT_DIR).resolve()
             out_root.mkdir(parents=True, exist_ok=True)
             stem = Path(base_name).stem or "Drawing1"
             slddrw_path = str(out_root / f"{stem}.SLDDRW")

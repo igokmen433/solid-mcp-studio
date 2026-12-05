@@ -7,6 +7,7 @@ can be watched in real time and verified with viewport/drawing screenshots.
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from typing import Any
 
 try:
@@ -68,7 +69,11 @@ def sw_open_doc(file_path: str, read_only: bool = False, activate: bool = True) 
         return _ok(
             get_bridge_client().call(
                 "open_doc",
-                {"file_path": file_path, "read_only": read_only, "activate": activate},
+                {
+                    "file_path": str(Path(file_path).resolve()) if file_path else "",
+                    "read_only": read_only,
+                    "activate": activate,
+                },
             )
         )
     except Exception as exc:  # noqa: BLE001
@@ -88,7 +93,12 @@ def sw_new_part() -> str:
 def sw_save_doc(output_path: str = "") -> str:
     """Save the active SolidWorks document (in place if output_path is empty, or SaveAs3 to output_path)."""
     try:
-        return _ok(get_bridge_client().call("save_doc", {"output_path": output_path}))
+        return _ok(
+            get_bridge_client().call(
+                "save_doc",
+                {"output_path": str(Path(output_path).resolve()) if output_path else ""},
+            )
+        )
     except Exception as exc:  # noqa: BLE001
         return _err(exc)
 
@@ -132,7 +142,10 @@ def sw_inspect_part(file_path: str = "", keep_open: bool = True) -> str:
         return _ok(
             get_bridge_client().call(
                 "inspect_part",
-                {"file_path": file_path, "keep_open": keep_open},
+                {
+                    "file_path": str(Path(file_path).resolve()) if file_path else "",
+                    "keep_open": keep_open,
+                },
             )
         )
     except Exception as exc:  # noqa: BLE001

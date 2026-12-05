@@ -30,7 +30,7 @@
 
 | Parametric 3D Model (Live Viewport) | Auto-Generated A3 Technical Drawing |
 | :---: | :---: |
-| ![3D Parametric Model](docs/assets/example_3d_model.png) | ![Production Technical Drawing](docs/assets/example_technical_drawing.png) |
+| ![3D Parametric Model](docs/assets/example_3d_model.png) | ![Production Technical Drawing](docs/assets/example_technical_drawing.jpg) |
 
 ---
 

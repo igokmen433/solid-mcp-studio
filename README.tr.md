@@ -30,7 +30,7 @@
 
 | Parametrik 3B Model (Canlı Görünüm) | Otomatik Üretilen A3 Teknik Resim |
 | :---: | :---: |
-| ![3B Parametrik Model](docs/assets/example_3d_model.png) | ![Üretime Hazır Teknik Resim](docs/assets/example_technical_drawing.png) |
+| ![3B Parametrik Model](docs/assets/example_3d_model.png) | ![Üretime Hazır Teknik Resim](docs/assets/example_technical_drawing_tr.png) |
 
 ---
 
